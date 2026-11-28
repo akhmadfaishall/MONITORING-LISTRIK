@@ -19,8 +19,10 @@ class MqttSubscribe extends Command
         $this->info("Menghubungkan ke EMQX Cloud...");
 
         try {
-            $client = MqttService::getClient('laravel_listener');
-            $this->info("Berhasil terhubung! Mulai mendengarkan topic: kelompok20/#");
+            // Gunakan Client ID unik agar koneksi lokal dan Railway tidak saling tendang/bentrok
+            $clientId = 'laravel_listener_' . (gethostname() ?: 'srv') . '_' . substr(uniqid(), -5);
+            $client = MqttService::getClient($clientId);
+            $this->info("Berhasil terhubung dengan Client ID: {$clientId}! Mulai mendengarkan topic: kelompok20/#");
 
             $client->subscribe('kelompok20/#', function (string $topic, string $message) {
                 $this->info("\n[PESAN DITERIMA] Topic: $topic");

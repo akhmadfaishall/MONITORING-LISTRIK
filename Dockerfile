@@ -23,4 +23,7 @@ COPY . .
 RUN composer install --ignore-platform-reqs --no-dev --optimize-autoloader
 RUN pip install -r requirements.txt --break-system-packages
 
-CMD ["sh", "-c", "php artisan migrate --force && python3 ml/mcp_server.py --sse & php artisan mqtt:listen & php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# Berikan izin eksekusi pada entrypoint
+RUN chmod +x entrypoint.sh
+
+CMD ["/app/entrypoint.sh"]
