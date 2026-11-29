@@ -6886,7 +6886,7 @@ function changeHistoryWindow(direction) {
     /* =========================================================
        JARVIS VOICE AI AGENT INTEGRATION (N8N + SPEECH API)
        ========================================================= */
-    const N8N_WEBHOOK_URL = "https://n8n-production-2bb810a0.up.railway.app/webhook-test/7834bade-954c-48c6-a3b6-3ada75907848";
+    const N8N_WEBHOOK_URL = "https://n8n-production-2bb810a0.up.railway.app/webhook/7834bade-954c-48c6-a3b6-3ada75907848";
 
     const bootScreen = document.getElementById('boot-screen');
     const aiResponse = document.getElementById('ai-response');
