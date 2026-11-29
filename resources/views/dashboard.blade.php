@@ -13,6 +13,9 @@
 
     <title>Monitoring Listrik Rumah F3</title>
 
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
     <!-- FONT -->
 
