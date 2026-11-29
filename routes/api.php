@@ -27,3 +27,20 @@ Route::get('/system/status-summary', [SystemApiController::class, 'getStatusSumm
 
 // Kontrol perangkat dari tombol Web atau n8n Action
 Route::post('/device/control', [SystemApiController::class, 'controlDevice']);
+
+// Proxy Resmi Jarvis ke n8n (Bebas CORS 100%)
+Route::post('/jarvis/chat', function (Request $request) {
+    $n8nUrl = env('N8N_WEBHOOK_URL', 'https://n8n-production-2bb810a0.up.railway.app/webhook/7834bade-954c-48c6-a3b6-3ada75907848');
+
+    try {
+        $response = \Illuminate\Support\Facades\Http::timeout(30)
+            ->post($n8nUrl, $request->all());
+
+        return response($response->body(), $response->status())
+            ->header('Content-Type', 'application/json');
+    } catch (\Throwable $e) {
+        return response()->json([
+            'output' => 'Mohon maaf, terjadi kendala saat menghubungkan ke otak n8n AI: ' . $e->getMessage()
+        ], 500);
+    }
+});
