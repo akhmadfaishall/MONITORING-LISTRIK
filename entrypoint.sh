@@ -1,4 +1,6 @@
 #!/bin/sh
+# Proyek PTI 2026 - Monitoring Listrik & Keamanan Lingkungan F3
+# Entrypoint Startup: Auto-Migrate, FastMCP Server, Auto-Restart MQTT Listener, Web Server
 
 # 1. Jalankan migrasi database
 echo "[ENTRYPOINT] Menjalankan migrasi database..."
